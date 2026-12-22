@@ -16,7 +16,8 @@ a:hover{text-decoration-thickness:2px}
 img{display:block;max-width:100%;height:auto}
 p,li,figcaption{text-wrap:pretty}
 h1,h2,h3{font-weight:700;text-wrap:balance;letter-spacing:-.03em;line-height:1.08}
-.wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+/* bildene er lyse og bærer siden: bred ramme */
+.wrap{max-width:1320px;margin:0 auto;padding:0 16px}
 
 /* topp */
 header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;padding-bottom:22px}
@@ -39,8 +40,9 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var
 .under-knapp b{color:var(--tekst);font-weight:600}
 
 /* topp: tekst til venstre, levende 3D til høyre */
-.hero{display:grid;grid-template-columns:4fr 7fr;gap:48px;align-items:center;padding-top:40px;padding-bottom:96px}
-h1{font-size:clamp(38px,5vw,64px);margin:0 0 22px;letter-spacing:-.035em}
+.hero{display:grid;grid-template-columns:4fr 8fr;grid-template-areas:"h b" "s b" ". o";grid-template-rows:auto 1fr auto;column-gap:48px;padding-top:24px;padding-bottom:56px}
+.hero h1{grid-area:h}.hero .bilde{grid-area:b}.hero .salg{grid-area:s}.om-eksempel{grid-area:o;margin:14px 0 0;font-size:14px;color:var(--dempet)}
+h1{font-size:clamp(36px,4vw,54px);margin:0 0 22px;letter-spacing:-.035em}
 .ingress{font-size:clamp(18px,1.8vw,20px);color:var(--dempet);margin:0 0 30px;max-width:30em}
 .bilde{margin:0}
 .bilde figcaption{margin-top:12px;font-size:14px;color:var(--dempet);max-width:52em}
@@ -53,12 +55,6 @@ h1{font-size:clamp(38px,5vw,64px);margin:0 0 22px;letter-spacing:-.035em}
 .start-3d{position:absolute;inset:0;z-index:1;text-decoration:none;display:flex;align-items:flex-end;justify-content:flex-start;padding:18px;background:none;border:0;cursor:pointer;font:inherit}
 .start-3d span{background:#fff;color:#1d2320;font-weight:600;font-size:16px;padding:12px 18px;border-radius:999px;box-shadow:0 8px 20px -8px rgba(0,0,0,.4);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 .start-3d:hover span{transform:translateY(-2px)}
-.start-3d.laster{cursor:progress}
-.start-3d.laster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--aksent);transform-origin:left;animation:last 12s cubic-bezier(.1,.7,.2,1) forwards}
-@keyframes last{from{transform:scaleX(.03)}to{transform:scaleX(.94)}}
-.tre-d-status{position:absolute;z-index:3;left:18px;top:18px;max-width:calc(100% - 36px);margin:0;padding:9px 14px;border-radius:10px;background:rgba(21,25,23,.88);font-size:14px;pointer-events:none}
-.tre-d-status:empty{display:none}
-.tre-d-status a{pointer-events:auto}
 .start-3d:focus-visible{outline-offset:-6px;border-radius:14px}
 .tre-d.full{position:fixed;inset:0;z-index:100;aspect-ratio:auto;border-radius:0}
 .tre-d:fullscreen{border-radius:0;aspect-ratio:auto}
@@ -68,8 +64,28 @@ h1{font-size:clamp(38px,5vw,64px);margin:0 0 22px;letter-spacing:-.035em}
 /* over romlinja i fullskjerm */
 .tre-d.full .fullskjerm-knapp,.tre-d:fullscreen .fullskjerm-knapp{bottom:calc(84px + env(safe-area-inset-bottom))}.tre-d.full .tre-d-status,.tre-d:fullscreen .tre-d-status{display:none}
 
+/* romvalg under 3D-en */
+.rom-valg{display:flex;gap:8px;margin-top:12px;overflow-x:auto;scrollbar-width:none}
+.rom-valg::-webkit-scrollbar{display:none}
+.rom-valg button{flex:none;font:600 15px/1 var(--font);color:var(--tekst);background:var(--gra);border:0;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer;transition:background-color .2s}
+.rom-valg button:hover{background:var(--linje)}
+.rom-valg button[aria-pressed=true]{background:var(--tekst);color:var(--bg)}
+.rom-valg button:focus-visible{border-radius:999px;outline-offset:-3px}
+.start-3d.laster{cursor:progress}
+.start-3d.laster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--aksent);transform-origin:left;animation:last 12s cubic-bezier(.1,.7,.2,1) forwards}
+@keyframes last{from{transform:scaleX(.03)}to{transform:scaleX(.94)}}
+.tre-d-status{position:absolute;z-index:3;left:18px;top:18px;max-width:calc(100% - 36px);margin:0;padding:9px 14px;border-radius:10px;background:rgba(21,25,23,.88);font-size:14px;pointer-events:none}
+.tre-d-status:empty{display:none}
+.tre-d-status a{pointer-events:auto}
+
+/* bildelenke til 3D på undersidene */
+.proev{display:block;position:relative;margin:32px 0 8px;border-radius:14px;overflow:hidden}
+.proev img{display:block;width:100%;height:auto}
+.proev span{position:absolute;left:16px;bottom:16px;background:#fff;color:#1d2320;font-weight:600;padding:12px 18px;border-radius:999px}
+.proev:hover span{background:#e8efec}
+
 /* seksjoner */
-section{padding:96px 0}
+section{padding:88px 0}
 section+section{border-top:1px solid var(--linje)}
 h2{font-size:clamp(30px,3.6vw,46px);margin:0 0 18px}
 .lede{color:var(--dempet);font-size:18px;max-width:34em;margin:0}
@@ -77,17 +93,17 @@ h2{font-size:clamp(30px,3.6vw,46px);margin:0 0 18px}
 /* plantegning blir 3D */
 .topp-to{display:grid;grid-template-columns:5fr 7fr;gap:28px;align-items:end}
 .topp-to h2{margin:0}
-.fra-til{display:grid;grid-template-columns:5fr 7fr;gap:28px;align-items:end;margin-top:48px}
+.fra-til{display:grid;grid-template-columns:5fr 7fr;gap:28px;align-items:start;margin-top:40px}
 .fra-til figure,.rom-rad figure{margin:0}
 .fra-til figcaption{font-size:14px;color:var(--dempet);margin-top:10px;font-weight:600}
 .fra-til img{border-radius:10px;width:100%}
 .fra-til .plan img{background:#fff;border:1px solid var(--linje)}
-.rom-rad{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin:28px 0 0 auto;width:calc((100% - 28px)*7/12)}
-.rom-rad img{border-radius:10px;aspect-ratio:16/9;object-fit:cover;width:100%}
+.rom-rad{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin:28px 0 0}
+.rom-rad img{border-radius:10px;aspect-ratio:3/2;object-fit:cover;width:100%}
 .rom-rad figcaption{font-size:14px;color:var(--dempet);margin-top:8px}
 
 /* tidslinje */
-.tid{list-style:none;margin:40px 0 0;padding:0;max-width:880px}
+.tid{list-style:none;margin:40px 0 0;padding:0}
 .tid li{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:24px 0;border-top:1px solid var(--linje)}
 .tid li:last-child{border-bottom:1px solid var(--linje)}
 .tid .nar{font-weight:700;color:var(--aksent)}
@@ -118,7 +134,7 @@ section.slutt{background:#1e3a31;color:var(--tekst);padding:104px 0 112px;border
 .slutt .knapp:hover{background:#eaf2ee}
 .slutt .knapp.sekundar{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #fff}
 .slutt .knapp.sekundar:hover{background:rgba(255,255,255,.1)}
-.slutt .epost{color:#d3e4dc}
+.slutt .epost{color:#d3e4dc;margin-top:14px;font-size:15px}
 .slutt .epost a{color:#fff}
 .slutt a:focus-visible{outline-color:#fff}
 
@@ -141,6 +157,7 @@ footer a{color:var(--dempet)}
 .velg-epost{border:0;border-radius:16px;padding:28px 28px 22px;max-width:min(400px,calc(100vw - 32px));width:100%;background:var(--flate);color:var(--tekst);box-shadow:0 30px 60px -20px rgba(0,0,0,.45)}
 .velg-epost::backdrop{background:rgba(20,22,20,.45)}
 .velg-epost h2{font-size:24px;margin:0 0 18px}
+.velg-epost .hjelp{margin:-8px 0 18px;color:var(--dempet);font-size:15px}
 .velg-epost .valg{display:grid;gap:10px}
 .velg-epost .valg .knapp{text-align:center}
 .velg-epost .adresse{font-size:14px;color:var(--dempet);margin:18px 0 0}
@@ -148,7 +165,11 @@ footer a{color:var(--dempet)}
 .velg-epost .lukk{display:block;margin:14px auto 0;color:var(--dempet)}
 
 @media (max-width:900px){
- .hero{grid-template-columns:1fr;gap:36px;padding-top:16px;padding-bottom:64px}
+ .hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"h" "b" "s" "o";grid-template-rows:none;row-gap:20px;padding-top:4px;padding-bottom:56px}
+ .hero h1{margin:0}
+ .salg{display:grid;gap:18px}.salg>*{margin:0}.salg .knapper{order:-2}.salg .under-knapp{order:-1}
+ .om-eksempel{margin:0}
+ .rom-valg{margin-right:-16px;padding-right:16px}
  .tre-d{aspect-ratio:4/5}
  .fra-til,.topp-to,.sporsmal{grid-template-columns:1fr;gap:20px}
  .rom-rad{width:auto;margin-left:0}
@@ -158,4 +179,4 @@ footer a{color:var(--dempet)}
  section.slutt{padding:72px 0 80px}
 }
 @media (max-width:480px){.knapper .knapp{flex:1 1 100%;text-align:center}.rom-rad{grid-template-columns:1fr}.topp-tel{font-size:14px}}
-@media (prefers-reduced-motion:reduce){.knapp,.tre-d img,.start-3d span,summary::after{transition:none}.tre-d:hover img,.knapp:hover,.start-3d:hover span{transform:none}.start-3d.laster::after{animation:none}}
+@media (prefers-reduced-motion:reduce){.knapp,.tre-d img,.start-3d span,summary::after{transition:none}.tre-d:hover img,.knapp:hover,.start-3d:hover span{transform:none}}

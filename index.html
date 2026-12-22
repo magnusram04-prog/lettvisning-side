@@ -12,7 +12,7 @@
 <meta property="og:locale" content="nb_NO">
 <meta property="og:image" content="https://lettvisning.no/eksempel-stue.jpg">
 <link rel="preload" href="fonter/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css?v=2">
+<link rel="stylesheet" href="stil.css?v=3">
 </head>
 <body>
 <header>
@@ -27,23 +27,23 @@
 
 <main>
 <div class="wrap hero">
- <div>
-  <h1>3D-visning av boligen du selger, bygd fra annonsebildene</h1>
+ <h1>3D-visning av boligen du selger, bygd fra annonsebildene</h1>
+ <figure class="bilde">
+  <div class="tre-d" id="tre-d">
+   <picture><source media="(max-width:900px)" srcset="eks-stue-mobil.jpg"><img src="eksempel-stue.jpg" width="1680" height="1050" fetchpriority="high" alt="Stua i eksempelboligen i 3D: lys sofa, svart marmorpeis, spisebord og grønt kjøkken med utsikt over sjøen"></picture>
+   <a class="start-3d" href="eksempel/"><span>Prøv 3D-visningen her</span></a>
+  </div>
+  <div class="rom-valg" role="group" aria-label="Gå til rom i eksempelboligen"><button type="button" data-rom="stue">Stue</button><button type="button" data-rom="kjokken">Kjøkken</button><button type="button" data-rom="sov1">Soverom</button><button type="button" data-rom="bad1">Bad</button><button type="button" data-rom="oversikt">Hele boligen</button></div>
+ </figure>
+ <div class="salg">
   <p class="ingress">Kjøperne går rundt i boligen i nettleseren, på mobil eller PC, før de kommer på visning. Du sender meg lenken til annonsen. Jeg gjør resten.</p>
   <div class="knapper">
    <a class="knapp" href="mailto:magnus@lettvisning.no?subject=Gratis%203D-visning&amp;body=Hei%20Magnus%2C%0A%0AHer%20er%20lenken%20til%20oppdraget%3A%20">Få en gratis 3D-visning</a>
    <a class="knapp sekundar" href="tel:+4798006447">Ring 980 06 447</a>
   </div>
   <p class="under-knapp"><b>Den første 3D-visningen er gratis.</b> Klar innen 12 timer.</p>
-  <p class="epost">Eller send lenken til <a href="mailto:magnus@lettvisning.no?subject=Gratis%203D-visning">magnus@lettvisning.no</a></p>
  </div>
- <figure class="bilde">
-  <div class="tre-d" id="tre-d">
-   <picture><source media="(max-width:900px)" srcset="eks-stue-mobil.jpg"><img src="eksempel-stue.jpg" width="1680" height="1050" fetchpriority="high" alt="Stua i eksempelboligen i 3D: lys sofa, svart marmorpeis, spisebord og grønt kjøkken med utsikt over sjøen"></picture>
-   <a class="start-3d" href="eksempel/"><span>Prøv 3D-visningen her</span></a>
-  </div>
-  <figcaption><p>Eksempelboligen er laget for å vise hvordan det ser ut. Dra for å se deg rundt. Ekte visninger deles bare med samtykke fra megler og selger.</p></figcaption>
- </figure>
+ <p class="om-eksempel">Eksempelboligen er oppdiktet og laget for å vise hvordan det ser ut. Ekte visninger deles bare med samtykke fra megler og selger.</p>
 </div>
 
 <section>
@@ -75,6 +75,15 @@
 </section>
 
 <section>
+ <div class="wrap meg">
+  <h2>Hvem står bak</h2>
+  <p>Jeg heter Magnus Ramberg og bygger LettVisning selv. Hittil har jeg laget 20 visninger fra ekte meglerannonser, alle for hånd og rom for rom etter annonsebildene.</p>
+  <p>Nå vil jeg teste det på ekte oppdrag sammen med noen få meglere, og det er derfor den første er gratis.</p>
+  <p class="signatur">Magnus Ramberg</p>
+ </div>
+</section>
+
+<section>
  <div class="wrap sporsmal">
   <h2>Vanlige spørsmål</h2>
   <div>
@@ -83,17 +92,7 @@
   <details><summary>Hvor nøyaktig er den?</summary><p>Rommene følger målene på plantegningen. Møblene er bare de som synes på bildene. Det er en visning for å forstå boligen, ikke en oppmåling.</p></details>
   <details><summary>Hva med samtykke fra selger?</summary><p>Visningen er privat og vises bare til deg. Den deles med kjøperne først når du og selger har sagt ja. Si fra, så tar jeg den ned når som helst.</p></details>
   <details><summary>Hva trenger kjøperne?</summary><p>Bare lenken. Den virker i nettleseren på mobil, nettbrett og PC.</p></details>
-  <details><summary>Hvor mye tid tar det for meg?</summary><p>Det tar et par minutter å sende lenken. Resten gjør jeg.</p></details>
   </div>
- </div>
-</section>
-
-<section>
- <div class="wrap meg">
-  <h2>Hvem står bak</h2>
-  <p>Jeg heter Magnus Ramberg og bygger LettVisning selv. Hittil har jeg laget 20 visninger fra ekte meglerannonser, alle for hånd og rom for rom etter annonsebildene.</p>
-  <p>Nå vil jeg teste det på ekte oppdrag sammen med noen få meglere, og det er derfor den første er gratis.</p>
-  <p class="signatur">Magnus Ramberg</p>
  </div>
 </section>
 
@@ -117,7 +116,7 @@
   <p>Denne siden bruker ingen informasjonskapsler og ingen sporing.</p>
  </div>
 </footer>
-<script src="epost.js" defer></script>
+<script src="epost.js?v=3" defer></script>
 <script src="tre-d.js?v=2" defer></script>
 </body>
 </html>
