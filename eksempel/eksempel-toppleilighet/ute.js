@@ -4,11 +4,15 @@ import {V,rng} from '../motor/bygg.js';
 import {dekke} from '../motor/hus.js';
 import {omgivelser} from '../motor/omgivelser.js';
 import {UTE} from '../motor/mat.js';
+import {T} from '../motor/tex.js';
 import {TERRASSE} from './skall.js';
-Object.assign(UTE,{u_sandtegl:['#b3a28d','langtegl',1.4],u_dushvit:['#c9c8c1','panel',1.2],u_dusgul:['#b7a37c','panel',1.2],u_dusgra:['#8f938f','panel',1.2],u_skog:['#45552f','mark',60]});
+Object.assign(UTE,{u_sandtegl:['#b3a28d','langtegl',1.4],u_dushvit:['#c9c8c1','panel',1.2],u_dusgul:['#b7a37c','panel',1.2],u_dusgra:['#8f938f','panel',1.2],u_skog:['#45552f','mark',60],u_dusrust:['#96604c','panel',1.2],u_duslin:['#d3c6ab','panel',1.2],u_dusblaa:['#8397a3','panel',1.2],u_dussalvie:['#98a48b','panel',1.2],
+ u_blokklys:['#cbc6ba','blokkvindu',3.1],u_blokksand:['#c0ab8d','blokkvindu',3.1],u_blokkgra:['#afb1ad','blokkvindu',3.1]});
+// ett vindu per 3,1 m i bredde og etasje: blokker langt unna får ikke vinduer av motoren
+T.blokkvindu=[128,128,(x,y)=>x>.24&&x<.76&&y>.3&&y<.76?(Math.abs(x-.5)<.02?[.8,.79,.76,.5]:[.24,.29,.34,.4]):[.86,.85,.82,.5]];
 export function ute(B,geo){
  const G=geo[0],HAV=G.hav,spes={},R=rng(77);
- for(const b of G.bygg){let A=0;b.p.forEach((p,i)=>{const q=b.p[(i+1)%b.p.length];A+=p[0]*q[1]-q[0]*p[1]});const r=(+b.i*7.31)%1||.3;const naer=Math.hypot(b.p[0][0],b.p[0][1])<130;if(Math.abs(A)/2>300&&!naer)spes[b.i]={t:'flat'};else if(b.h>4)spes[b.i]={v:['u_dushvit','u_dushvit','u_dusgul','u_hvit','u_dusgra','u_brun','u_dushvit'][Math.floor(r*7)],t:['u_svarttegl','u_rodtegl','u_bruntegl','u_svarttegl','u_rodtegl'][Math.floor(r*37%5)]}}
+ for(const b of G.bygg){let A=0;b.p.forEach((p,i)=>{const q=b.p[(i+1)%b.p.length];A+=p[0]*q[1]-q[0]*p[1]});const r=(+b.i*7.31)%1||.3;const naer=Math.hypot(b.p[0][0],b.p[0][1])<130;if(Math.abs(A)/2>300&&!naer)spes[b.i]={t:'flat',v:Math.hypot(b.p[0][0],b.p[0][1])>380?['u_blokklys','u_blokksand','u_blokkgra'][Math.floor(r*3)]:['u_pushvit','u_pusbeige','u_pusgra'][Math.floor(r*3)]};else if(b.h>4)spes[b.i]={v:['u_dushvit','u_duslin','u_dusgul','u_hvit','u_dusblaa','u_dusrust','u_hvit','u_dussalvie','u_duslin','u_dusgra'][Math.floor(r*10)],t:['u_svarttegl','u_rodtegl','u_bruntegl','u_svarttegl','u_rodtegl'][Math.floor(r*37%5)]}}
   // tomta faller også av mot sør og øst: soverommene skal se ned på trekroner og tak, slik terrassen gjør
  if(!G.senket){G.senket=1;for(const t of[G.fin,G.mid])for(let j=0;j<t.nz;j++)for(let i=0;i<t.nx;i++){const x=t.x0+i*t.st-7,z=t.z0+j*t.st-12,d=Math.hypot(x,z),a=Math.atan2(x,z),k=Math.max(0,Math.min(1,a>0?(2.75-a)/.5:(1.3+a)/.45)),w=k*k*(3-2*k)*Math.max(0,Math.min(1,(460-d)/200)),tak=G.moh-10.5-.085*Math.min(d,150)+.13*Math.max(0,d-150),q=j*t.nx+i;if(t.h[q]>tak)t.h[q]+=(tak-t.h[q])*w}}
  const{H,kvad,fasade,eget,hel,kant,hekk,tre,ferdig}=omgivelser(B,geo,{midt:[6,4],spes,utelat:G.bygg.filter(b=>String(b.i)==='374').map(b=>b.i),ledigSone:[-14,-14,24,26],nNaer:420,nMid:1500,nFjern:900});

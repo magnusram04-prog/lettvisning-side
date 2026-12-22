@@ -302,4 +302,4 @@ P(6.68,13.2,0,()=>B.paa(0,TY,0,0,()=>{potte(.2,.4,'leirrust');for(let i=0;i<120;
 for(const[x,z]of[[1.12,10.4],[1.24,10.52]])B.drei(x+2.15,TY,z+.25,[[.001,0],[.06,.001],[.06,.2],[.055,.2],[.055,.01],[.001,.01]],'klarblank',{n:26,glatt:false}),B.syl(x+2.15,TY+.012,z+.25,.035,.1,'stearin',{n:18});
 }
 MAT.kromp2=MAT.krom;
-Object.assign(MAT,{klartdusj:['#eef4f6',.35,0,{klar:.045}],brodskorpe:['#a9743f',.85,0],brodkrumme:['#e3cda4',.95,0]});
+Object.assign(MAT,{klartdusj:['#5d7480',.35,0,{klar:.02}],brodskorpe:['#a9743f',.85,0],brodkrumme:['#e3cda4',.95,0]});
