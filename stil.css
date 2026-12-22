@@ -40,7 +40,7 @@ a:focus-visible,summary:focus-visible,button:focus-visible{outline:2px solid var
 .under-knapp b{color:var(--tekst);font-weight:600}
 
 /* topp: tekst til venstre, levende 3D til høyre */
-.hero{display:grid;grid-template-columns:4fr 8fr;grid-template-areas:"h b" "s b" ". o";grid-template-rows:auto 1fr auto;column-gap:48px;padding-top:24px;padding-bottom:56px}
+.hero{display:grid;grid-template-columns:4fr 8fr;grid-template-areas:"h b" "s b" "s o";grid-template-rows:auto 1fr auto;column-gap:48px;padding-top:24px;padding-bottom:56px}
 .hero h1{grid-area:h}.hero .bilde{grid-area:b}.hero .salg{grid-area:s}.om-eksempel{grid-area:o;margin:14px 0 0;font-size:14px;color:var(--dempet)}
 h1{font-size:clamp(36px,4vw,54px);margin:0 0 22px;letter-spacing:-.035em}
 .ingress{font-size:clamp(18px,1.8vw,20px);color:var(--dempet);margin:0 0 30px;max-width:30em}
