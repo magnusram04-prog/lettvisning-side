@@ -1,1 +1,36 @@
-<!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>Eksempelbolig i 3D – LettVisning</title><link rel="icon" href="/favicon.svg"><style>html,body{margin:0;height:100%;background:#111;overflow:hidden}iframe{position:fixed;inset:0;width:100%;height:100%;border:0}</style></head><body><iframe src="https://magnusram04-prog.github.io/lettvisning/?bolig=eksempel-toppleilighet" title="Eksempelbolig i 3D" allow="fullscreen; clipboard-write; accelerometer; gyroscope; xr-spatial-tracking" allowfullscreen></iframe><noscript><p style="color:#fff;font-family:system-ui;padding:24px"><a style="color:#fff" href="https://magnusram04-prog.github.io/lettvisning/?bolig=eksempel-toppleilighet">Åpne Eksempelbolig i 3D</a></p></noscript></body></html>
+<!DOCTYPE html>
+<html lang="no" data-bolig="eksempel-toppleilighet" data-tex="1"><head><meta charset="utf-8">
+<title>Eksempelbolig i 3D | LettVisning</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.svg">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script type="importmap">{"imports":{"three":"./lib/three.module.js"}}</script>
+<script>if(/[?&]ren=1/.test(location.search))document.documentElement.classList.add("ren")</script>
+<style>
+@font-face{font-family:Figtree;src:url(lib/figtree.woff2) format('woff2');font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--flate:rgba(28,27,25,.78);--strek:rgba(255,255,255,.14);--tekst:#f7f4ee;--svak:#cfc8bc;--merke:#e9a13b}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#1c1b19;color:var(--tekst);font:500 15px/1.35 Figtree,system-ui,sans-serif;-webkit-user-select:none;user-select:none}
+#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#c:active{cursor:grabbing}
+#sladd{position:fixed;inset:0;background:#1c1b19;opacity:0;pointer-events:none;transition:opacity .2s}#sladd.paa{opacity:1}
+header{position:fixed;left:calc(16px + env(safe-area-inset-left));top:calc(14px + env(safe-area-inset-top));background:var(--flate);border-radius:10px;padding:10px 14px}
+h1{font-size:17px;font-weight:650;margin:0}header p{margin:2px 0 0;font-size:13px;color:var(--svak)}
+#kartboks{position:fixed;right:calc(16px + env(safe-area-inset-right));top:calc(14px + env(safe-area-inset-top));background:var(--flate);border-radius:10px;padding:10px}
+#kart{display:block;width:auto;height:auto;max-width:210px;max-height:200px;cursor:pointer}
+footer{position:fixed;left:0;right:0;bottom:0;padding:0 calc(16px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-left));display:flex;gap:10px;justify-content:center;pointer-events:none}
+#rom{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;background:var(--flate);border-radius:10px;padding:4px;pointer-events:auto;min-width:0;position:relative}#rom::-webkit-scrollbar{display:none}
+button{font:inherit;color:var(--tekst);background:none;border:0;border-radius:7px;padding:0 13px;min-height:44px;white-space:nowrap;cursor:pointer}
+button:hover{background:rgba(255,255,255,.1)}button:focus-visible{outline:2px solid var(--merke);outline-offset:-2px}
+#rom button[aria-current=true]{background:var(--tekst);color:#1c1b19}
+#oversikt{background:var(--flate);border-radius:10px;pointer-events:auto;min-height:52px;flex:none}#oversikt[aria-pressed=true]{background:var(--merke);color:#1c1b19}
+#last{position:fixed;inset:0;background:#1c1b19;display:grid;place-content:center;gap:14px;padding:24px;transition:opacity .5s,visibility .5s}
+#last strong{font-size:26px;font-weight:650;text-wrap:balance}#laststrek{width:min(320px,80vw);height:3px;background:var(--strek)}#laststrek i{display:block;height:100%;background:var(--merke);transform:scaleX(0);transform-origin:left;transition:transform .25s}#lasttekst{color:var(--svak);margin:0}
+.klar #last{opacity:0;visibility:hidden}body:not(.klar) :is(header,#kartboks,footer){visibility:hidden}.ren :is(header,#kartboks,footer){display:none}
+@media(max-width:700px){#kart{max-width:112px;max-height:130px}#kartboks{padding:7px}header{padding:8px 12px;max-width:calc(100vw - 170px)}.rort header p{display:none}#rom:not(:has(button:nth-child(8))){flex-wrap:wrap}#rom:has(button:nth-child(8)){-webkit-mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}#rom:has(button:nth-child(8))::after{content:'';flex:0 0 26px}button{padding:0 11px}footer{gap:6px;padding-left:10px;padding-right:10px}}
+@media(max-height:480px){#kart{max-width:120px;max-height:120px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="c" tabindex="0" aria-label="3D-visning av leiligheten. Dra for å se deg rundt, trykk på gulvet for å gå."></canvas><div id="sladd"></div>
+<header><h1 class="navn"></h1><p id="hint">Dra for å se. Trykk på gulvet for å gå.</p></header>
+<div id="kartboks"><canvas id="kart" role="img" aria-label="Plankart. Trykk for å flytte deg."></canvas></div>
+<footer><nav id="rom" aria-label="Rom"></nav><button id="oversikt" aria-pressed="false">Oversikt</button></footer>
+<div id="last" role="status"><strong class="navn"></strong><div id="laststrek"><i></i></div><p id="lasttekst">Starter</p></div>
+<script type="module" src="motor/app.js"></script>
+</body></html>

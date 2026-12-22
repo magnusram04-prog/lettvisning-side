@@ -12,7 +12,7 @@
 <meta property="og:locale" content="nb_NO">
 <meta property="og:image" content="https://lettvisning.no/eksempel-stue.jpg">
 <link rel="preload" href="fonter/schibsted-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="stil.css">
+<link rel="stylesheet" href="stil.css?v=2">
 </head>
 <body>
 <header>
@@ -39,8 +39,8 @@
  </div>
  <figure class="bilde">
   <div class="tre-d" id="tre-d">
-   <img src="eksempel-stue.jpg" width="1200" height="676" alt="Stua i eksempelboligen i 3D: lys stue med sofa, flygel og utsikt over fjorden">
-   <a class="start-3d" href="eksempel/" data-src="https://magnusram04-prog.github.io/lettvisning/?bolig=eksempel-toppleilighet"><span>Prøv 3D-visningen her</span></a>
+   <picture><source media="(max-width:900px)" srcset="eks-stue-mobil.jpg"><img src="eksempel-stue.jpg" width="1680" height="1050" fetchpriority="high" alt="Stua i eksempelboligen i 3D: lys sofa, svart marmorpeis, spisebord og grønt kjøkken med utsikt over sjøen"></picture>
+   <a class="start-3d" href="eksempel/"><span>Prøv 3D-visningen her</span></a>
   </div>
   <figcaption><p>Eksempelboligen er laget for å vise hvordan det ser ut. Dra for å se deg rundt. Ekte visninger deles bare med samtykke fra megler og selger.</p></figcaption>
  </figure>
@@ -53,12 +53,12 @@
    <p class="lede">Mange synes plantegningen er vanskelig å lese, og bildene viser ett rom om gangen. I 3D går kjøperen fra rom til rom og ser hvordan boligen henger sammen. Uten app og uten innlogging.</p>
   </div>
   <div class="fra-til">
-   <figure class="plan"><img src="eks-plan.jpg" width="1000" height="743" loading="lazy" alt="Plantegning av eksempelboligen med rommene og arealene"><figcaption>Plantegningen</figcaption></figure>
-   <figure><img src="eks-oversikt.jpg" width="1200" height="860" loading="lazy" alt="Den samme boligen sett ovenfra i 3D, med møbler, vinduer og balkong"><figcaption>Den samme boligen i 3D</figcaption></figure>
+   <figure class="plan"><img src="eks-plan.jpg" width="1200" height="1242" loading="lazy" alt="Plantegning av eksempelboligen med rommene og arealene"><figcaption>Plantegningen</figcaption></figure>
+   <figure><img src="eks-oversikt.jpg" width="1200" height="860" loading="lazy" alt="Den samme boligen sett ovenfra i 3D, med møbler, vinduer og takterrasse"><figcaption>Den samme boligen i 3D</figcaption></figure>
   </div>
   <div class="rom-rad">
-   <figure><img src="eks-kjokken.jpg" width="900" height="507" loading="lazy" alt="Kjøkken og spisestue med grønne skap, kjøkkenøy og utsikt mot sjøen"><figcaption>Kjøkken og spisestue</figcaption></figure>
-   <figure><img src="eks-soverom.jpg" width="900" height="507" loading="lazy" alt="Hovedsoverom med grønn seng, gardiner og vindu"><figcaption>Hovedsoverom</figcaption></figure>
+   <figure><img src="eks-kjokken.jpg" width="1200" height="800" loading="lazy" alt="Kjøkken og spisestue med mørkegrønne skap, marmorøy, barkrakker og utsikt mot sjøen"><figcaption>Kjøkken og spisestue</figcaption></figure>
+   <figure><img src="eks-soverom.jpg" width="1200" height="800" loading="lazy" alt="Hovedsoverom med dobbeltseng, sengegavl i eik og utsikt over trær og hustak"><figcaption>Hovedsoverom</figcaption></figure>
   </div>
  </div>
 </section>
@@ -118,6 +118,6 @@
  </div>
 </footer>
 <script src="epost.js" defer></script>
-<script src="tre-d.js" defer></script>
+<script src="tre-d.js?v=2" defer></script>
 </body>
 </html>

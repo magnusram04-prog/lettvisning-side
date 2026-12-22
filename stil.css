@@ -53,12 +53,20 @@ h1{font-size:clamp(38px,5vw,64px);margin:0 0 22px;letter-spacing:-.035em}
 .start-3d{position:absolute;inset:0;z-index:1;text-decoration:none;display:flex;align-items:flex-end;justify-content:flex-start;padding:18px;background:none;border:0;cursor:pointer;font:inherit}
 .start-3d span{background:#fff;color:#1d2320;font-weight:600;font-size:16px;padding:12px 18px;border-radius:999px;box-shadow:0 8px 20px -8px rgba(0,0,0,.4);transition:transform .2s cubic-bezier(.2,.8,.2,1)}
 .start-3d:hover span{transform:translateY(-2px)}
+.start-3d.laster{cursor:progress}
+.start-3d.laster::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--aksent);transform-origin:left;animation:last 12s cubic-bezier(.1,.7,.2,1) forwards}
+@keyframes last{from{transform:scaleX(.03)}to{transform:scaleX(.94)}}
+.tre-d-status{position:absolute;z-index:3;left:18px;top:18px;max-width:calc(100% - 36px);margin:0;padding:9px 14px;border-radius:10px;background:rgba(21,25,23,.88);font-size:14px;pointer-events:none}
+.tre-d-status:empty{display:none}
+.tre-d-status a{pointer-events:auto}
 .start-3d:focus-visible{outline-offset:-6px;border-radius:14px}
 .tre-d.full{position:fixed;inset:0;z-index:100;aspect-ratio:auto;border-radius:0}
 .tre-d:fullscreen{border-radius:0;aspect-ratio:auto}
 .fullskjerm-knapp{z-index:2;position:absolute;right:14px;bottom:14px;width:44px;height:44px;display:grid;place-items:center;padding:0;background:rgba(255,255,255,.92);color:#1d2320;border:0;border-radius:12px;cursor:pointer;box-shadow:0 6px 18px -8px rgba(0,0,0,.45)}
 .fullskjerm-knapp svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .fullskjerm-knapp:hover{background:#fff}
+/* over romlinja i fullskjerm */
+.tre-d.full .fullskjerm-knapp,.tre-d:fullscreen .fullskjerm-knapp{bottom:calc(84px + env(safe-area-inset-bottom))}.tre-d.full .tre-d-status,.tre-d:fullscreen .tre-d-status{display:none}
 
 /* seksjoner */
 section{padding:96px 0}
@@ -150,4 +158,4 @@ footer a{color:var(--dempet)}
  section.slutt{padding:72px 0 80px}
 }
 @media (max-width:480px){.knapper .knapp{flex:1 1 100%;text-align:center}.rom-rad{grid-template-columns:1fr}.topp-tel{font-size:14px}}
-@media (prefers-reduced-motion:reduce){.knapp,.tre-d img,.start-3d span,summary::after{transition:none}.tre-d:hover img,.knapp:hover,.start-3d:hover span{transform:none}}
+@media (prefers-reduced-motion:reduce){.knapp,.tre-d img,.start-3d span,summary::after{transition:none}.tre-d:hover img,.knapp:hover,.start-3d:hover span{transform:none}.start-3d.laster::after{animation:none}}
