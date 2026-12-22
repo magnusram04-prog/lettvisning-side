@@ -18,7 +18,7 @@
     f.title = '3D-visning av eksempelboligen';
     f.allow = 'fullscreen';
     f.style.opacity = '0';
-    f.src = lenke.getAttribute('href') + '?ren=1';
+    f.src = lenke.getAttribute('href') + '?v=2&ren=1';
     tekst.textContent = 'Laster 3D-visningen …';
     lenke.classList.add('laster'); lenke.setAttribute('aria-disabled', 'true');
     status.textContent = '';
@@ -37,7 +37,7 @@
     const hadde = document.activeElement === lenke;
     f.style.opacity = '1'; f.style.zIndex = '1';
     setTimeout(() => { lenke.remove(); boks.append(knapp); if (hadde) f.focus(); }, 400);
-    status.textContent = 'Dra for å se deg rundt. Trykk på gulvet for å gå.';
+    status.textContent = 'Dra i bildet for å se deg rundt. Gå med joysticken.';
     setTimeout(() => status.remove(), 6000);
   });
   lenke.addEventListener('click', e => { e.preventDefault(); start(); });

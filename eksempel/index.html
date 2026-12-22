@@ -20,17 +20,20 @@ button{font:inherit;color:var(--tekst);background:none;border:0;border-radius:7p
 button:hover{background:rgba(255,255,255,.1)}button:focus-visible{outline:2px solid var(--merke);outline-offset:-2px}
 #rom button[aria-current=true]{background:var(--tekst);color:#1c1b19}
 #oversikt{background:var(--flate);border-radius:10px;pointer-events:auto;min-height:52px;flex:none}#oversikt[aria-pressed=true]{background:var(--merke);color:#1c1b19}
+#spak{position:fixed;left:calc(16px + env(safe-area-inset-left));bottom:calc(var(--fot,0px) + 16px);width:104px;height:104px;border-radius:50%;background:rgba(28,27,25,.5);border:1px solid rgba(255,255,255,.35);touch-action:none;cursor:grab;display:grid;place-items:center}#spak:active{cursor:grabbing}#spak i{width:46px;height:46px;border-radius:50%;background:var(--tekst);box-shadow:0 1px 5px rgba(0,0,0,.45);pointer-events:none}
+#spak svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--tekst);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;pointer-events:none;opacity:.85}.oversikt #spak{display:none}
 #last{position:fixed;inset:0;background:#1c1b19;display:grid;place-content:center;gap:14px;padding:24px;transition:opacity .5s,visibility .5s}
 #last strong{font-size:26px;font-weight:650;text-wrap:balance}#laststrek{width:min(320px,80vw);height:3px;background:var(--strek)}#laststrek i{display:block;height:100%;background:var(--merke);transform:scaleX(0);transform-origin:left;transition:transform .25s}#lasttekst{color:var(--svak);margin:0}
-.klar #last{opacity:0;visibility:hidden}body:not(.klar) :is(header,#kartboks,footer){visibility:hidden}.ren :is(header,#kartboks,footer){display:none}
+.klar #last{opacity:0;visibility:hidden}body:not(.klar) :is(header,#kartboks,footer,#spak){visibility:hidden}.ren :is(header,#kartboks,footer){display:none}
 @media(max-width:700px){#kart{max-width:112px;max-height:130px}#kartboks{padding:7px}header{padding:8px 12px;max-width:calc(100vw - 170px)}.rort header p{display:none}#rom:not(:has(button:nth-child(8))){flex-wrap:wrap}#rom:has(button:nth-child(8)){-webkit-mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 34px),transparent)}#rom:has(button:nth-child(8))::after{content:'';flex:0 0 26px}button{padding:0 11px}footer{gap:6px;padding-left:10px;padding-right:10px}}
 @media(max-height:480px){#kart{max-width:120px;max-height:120px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head><body>
-<canvas id="c" tabindex="0" aria-label="3D-visning av leiligheten. Dra for å se deg rundt, trykk på gulvet for å gå."></canvas><div id="sladd"></div>
-<header><h1 class="navn"></h1><p id="hint">Dra for å se. Trykk på gulvet for å gå.</p></header>
+<canvas id="c" tabindex="0" aria-label="3D-visning av leiligheten. Dra for å se deg rundt. Gå med joysticken, piltastene eller ved å trykke på gulvet."></canvas><div id="sladd"></div>
+<header><h1 class="navn"></h1><p id="hint">Dra for å se. Gå med joysticken eller trykk på gulvet.</p></header>
 <div id="kartboks"><canvas id="kart" role="img" aria-label="Plankart. Trykk for å flytte deg."></canvas></div>
+<div id="spak" title="Dra for å gå" aria-hidden="true"><i></i><svg viewBox="0 0 104 104"><path d="M46 13l6-6 6 6M46 91l6 6 6-6M13 46l-6 6 6 6M91 46l6 6-6 6"/></svg></div>
 <footer><nav id="rom" aria-label="Rom"></nav><button id="oversikt" aria-pressed="false">Oversikt</button></footer>
 <div id="last" role="status"><strong class="navn"></strong><div id="laststrek"><i></i></div><p id="lasttekst">Starter</p></div>
-<script type="module" src="motor/app.js"></script>
+<script type="module" src="motor/app.js?v=2"></script>
 </body></html>
